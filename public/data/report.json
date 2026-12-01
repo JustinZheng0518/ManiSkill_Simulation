@@ -24,15 +24,15 @@
   "groups": [
     {
       "id": "script",
-      "label": "脚本策略"
+      "label": "Scripted Policy"
     },
     {
       "id": "public",
-      "label": "仅公开数据"
+      "label": "Public Data Only"
     },
     {
       "id": "augmented",
-      "label": "公开 + 自有数据"
+      "label": "Public + Project Data"
     }
   ],
   "widths": [

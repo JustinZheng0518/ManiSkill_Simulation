@@ -13,7 +13,7 @@ const presentButton = byId("present");
 const exitButton = byId("exit-presentation");
 const closeUpButton = byId("close-up");
 const appRoot = new URL(import.meta.env.BASE_URL, document.baseURI);
-const phases = { control: "模型控制中", approach: "接近物体", align: "对准夹爪", grasp: "闭合夹爪", lift: "抬升物体", hold: "稳定保持" };
+const phases = { control: "Model in control", approach: "Approaching object", align: "Aligning gripper", grasp: "Closing gripper", lift: "Lifting object", hold: "Holding steady" };
 const percent = (value) => (value * 100).toFixed(1) + "%";
 
 let viewer;
@@ -49,7 +49,7 @@ function node(tag, className, text) {
 function setPlaying(flag) {
   playing = flag;
   play.textContent = flag ? "❚❚" : "▶";
-  play.setAttribute("aria-label", flag ? "暂停回放" : "播放回放");
+  play.setAttribute("aria-label", flag ? "Pause replay" : "Play replay");
 }
 
 function paint() {
@@ -63,7 +63,7 @@ function paint() {
   const complete = index === last;
   phase.dataset.outcome = complete ? (replay.success ? "success" : "failure") : "";
   phase.textContent = complete
-    ? (replay.success ? "抓取成功" : "抓取未成功")
+    ? (replay.success ? "Grasp succeeded" : "Grasp failed")
     : (frame.hold ? phases.hold : phases[frame.phase]);
 }
 
@@ -94,8 +94,8 @@ function showError(message, error) {
 function showReplayStatus() {
   const width = widths[activeIndex].width_mm;
   byId("stage-width").textContent = width + " mm";
-  byId("stage-seed").textContent = "Seed " + replay.seed + " / " + (replay.policy_label ?? "脚本示例");
-  byId("source-label").textContent = replay.policy ? "训练模型 · 本次仿真" : "ManiSkill · 预录脚本示例";
+  byId("stage-seed").textContent = "Seed " + replay.seed + " / " + (replay.policy_label ?? "Scripted demo");
+  byId("source-label").textContent = replay.policy ? "Trained model · current run" : "ManiSkill · recorded scripted demo";
   for (const button of byId("sizes").children) {
     button.setAttribute("aria-pressed", button.dataset.width === String(width));
   }
@@ -126,7 +126,7 @@ async function loadReplay(index, { autoplay = false } = {}) {
   play.disabled = seek.disabled = presentButton.disabled = true;
   byId("error").hidden = true;
   byId("stage-width").textContent = widths[index].width_mm + " mm";
-  byId("stage-seed").textContent = "正在读取轨迹";
+  byId("stage-seed").textContent = "Loading trajectory";
   try {
     const result = await getData(widths[index].replay);
     if (request === selection) applyReplay(result, index, autoplay);
@@ -136,7 +136,7 @@ async function loadReplay(index, { autoplay = false } = {}) {
       showReplayStatus();
       play.disabled = seek.disabled = presentButton.disabled = false;
     }
-    showError("轨迹加载失败，请重试或切换尺寸。", error);
+    showError("Could not load the trajectory. Try again or select another width.", error);
   }
 }
 
@@ -194,7 +194,7 @@ function startPresentation(requestFullscreen) {
 function resultCell(result) {
   const cell = document.createElement("td");
   if (result == null) {
-    cell.append(node("span", "pending", "待测"));
+    cell.append(node("span", "pending", "Pending"));
     return cell;
   }
   cell.append(node("span", "rate", percent(result.successes / result.n)),
@@ -223,23 +223,23 @@ function renderReport(report) {
   }
 
   const stats = [
-    ["测试尺寸", String(report.widths.length)],
-    ["脚本试验数", String(total)],
-    ["脚本抓取成功率", percent(successes / total)],
+    ["Object Widths Tested", String(report.widths.length)],
+    ["Scripted Trials", String(total)],
+    ["Scripted Grasp Success Rate", percent(successes / total)],
   ];
   if (report.widths.every(({ results }) => results.public && results.augmented)) {
-    byId("comparison-status").textContent = "提升以百分点（pp）表示。";
+    byId("comparison-status").textContent = "Differences are shown in percentage points (pp).";
   }
   for (const [label, number] of stats) {
     const stat = node("div", "stat");
     stat.append(node("div", "", label), node("strong", "", number));
     byId("stats").append(stat);
   }
-  byId("protocol-success").textContent = "抬离桌面至少 " + report.lift_m * 100 +
-    " cm，持续夹持至少 " + report.hold_s.toFixed(2) + " s，限 " + report.horizon + " 个控制步。";
-  byId("protocol-seeds").textContent = "各宽度共用 " + report.trials_per_width +
-    " 个场景种子（" + report.seed_start + "–" + (report.seed_start + report.trials_per_width - 1) +
-    "），随机化初始位置和朝向，物体质量固定为 " + report.mass_kg * 1000 + " g。";
+  byId("protocol-success").textContent = "Lift the object at least " + report.lift_m * 100 +
+    " cm above the table and maintain the grasp for at least " + report.hold_s.toFixed(2) + " s within " + report.horizon + " control steps.";
+  byId("protocol-seeds").textContent = "All widths use the same " + report.trials_per_width +
+    " scene seeds (" + report.seed_start + "–" + (report.seed_start + report.trials_per_width - 1) +
+    "). Starting positions and orientations are randomized. The object weighs " + report.mass_kg * 1000 + " g.";
 }
 
 async function initialize() {
@@ -269,7 +269,7 @@ async function initialize() {
     if (new URLSearchParams(location.search).get("present") === "1") startPresentation(false);
     requestAnimationFrame(animate);
   } catch (error) {
-    showError("3D 视图加载失败。请确认浏览器支持 WebGL 2 并允许加载本地资源。", error);
+    showError("Could not load the 3D viewer. Check that your browser supports WebGL 2 and allows local resources to load.", error);
   }
 }
 

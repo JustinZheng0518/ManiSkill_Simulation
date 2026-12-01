@@ -218,9 +218,9 @@ def main():
         "horizon": HORIZON, "mass_kg": OBJECT_MASS_KG, "trials_per_width": args.trials, "seed_start": args.seed,
         "links": LINKS,
         "groups": [
-            {"id": "script", "label": "脚本策略"},
-            {"id": "public", "label": "仅公开数据"},
-            {"id": "augmented", "label": "公开 + 自有数据"},
+            {"id": "script", "label": "Scripted Policy"},
+            {"id": "public", "label": "Public Data Only"},
+            {"id": "augmented", "label": "Public + Project Data"},
         ],
         "widths": [],
     }

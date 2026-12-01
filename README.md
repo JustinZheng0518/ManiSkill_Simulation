@@ -10,7 +10,7 @@ GitHub Pages serves the static viewer at `https://justinzheng0518.github.io/Mani
 
 To evaluate a trained policy through a persistent URL, deploy `simulate.py` on a machine that can run ManiSkill and keep its endpoint available over HTTPS. It serves both the page and the inference API. Register the checkpoints there using the steps below.
 
-[Download the offline demo ZIP](https://raw.githubusercontent.com/JustinZheng0518/ManiSkill_Simulation/main/demo/Grasp-Lab.zip). Extract it, open `grasp-lab.html` in a WebGL 2 browser, and click **开始演示** (Start presentation). If your browser blocks local HTML, run `python open_demo.py` from the extracted folder and use the address it prints. The ZIP also includes an MP4 rendered by ManiSkill.
+[Download the offline demo ZIP](https://raw.githubusercontent.com/JustinZheng0518/ManiSkill_Simulation/main/demo/Grasp-Lab.zip). Extract it, open `grasp-lab.html` in a WebGL 2 browser, and click **Start Presentation**. If your browser blocks local HTML, run `python open_demo.py` from the extracted folder and use the address it prints. The ZIP also includes an MP4 rendered by ManiSkill.
 
 With Node.js 22.12 or newer, run these commands from the repository root:
 
@@ -19,7 +19,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Click **开始演示** (Start presentation) for a full-window view that plays each grasp and cycles through the four widths. Use **夹爪特写** (Gripper close-up) to see the fingers close around the cube. You can also drag to orbit, scroll to zoom, change playback speed, or scrub the timeline. Press Escape or click **退出演示** to return to the results table. Add `?present=1` to the viewer URL to start in presentation mode.
+Open the URL printed by Vite. Click **Start Presentation** for a full-window view that plays each grasp and cycles through the four widths. Use **Gripper Close-up** to see the fingers close around the cube. You can also drag to orbit, scroll to zoom, change playback speed, or scrub the timeline. Press Escape or click **Exit Presentation** to return to the results table. Add `?present=1` to the viewer URL to start in presentation mode.
 
 To regenerate the single-file viewer after making changes, build and export it. The HTML contains the meshes and recorded rollouts and opens in a WebGL 2 browser without a server.
 
@@ -53,7 +53,7 @@ npm run build
 /workspace/.maniskill-venv/bin/python simulate.py --policy-config policies.local.json
 ```
 
-Open the address printed by the server in a browser on the same machine. Select a trained model and a width in **训练模型测试** (Trained model test), then click **运行抓取** (Run grasp). Leave the seed blank for a random scene or reuse the same seed to compare models. ManiSkill runs a new episode, and the page plays its trajectory and records the verdict, peak lift clearance, and longest valid hold. Trials stay in the current browser page. The saved benchmark report is separate.
+Open the address printed by the server in a browser on the same machine. Select a trained model and a width in **Trained Model Test**, then click **Run Grasp**. Leave the seed blank for a random scene or reuse the same seed to compare models. ManiSkill runs a new episode, and the page plays its trajectory and records the verdict, peak lift clearance, and longest valid hold. Trials stay in the current browser page. The saved benchmark report is separate.
 
 To run elsewhere, use a Python environment with ManiSkill 3.0.1, the model's dependencies, and a working Vulkan driver. The offline ZIP and Vite development server provide the prerecorded viewer. Run `simulate.py` for model inference.
 

@@ -1,7 +1,7 @@
 
 :root {
   color-scheme: dark;
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: system-ui, sans-serif;
   color: #f1f0e7;
   background: #151815;
   --surface: #1d211c;
@@ -28,7 +28,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; white-space: nowrap; }
 .brand-mark { display: grid; place-items: center; background: var(--accent); color: #232318; border-radius: 7px; width: 30px; height: 30px; font-size: 22px; }
-.brand small, .runtime { color: var(--muted); font: 11px var(--mono); white-space: nowrap; }
+.runtime { color: var(--muted); font: 11px var(--mono); white-space: nowrap; }
 .topbar nav { display: flex; align-items: center; gap: 31px; color: #d0d2c8; font-size: 13px; }
 .topbar nav a:hover { color: var(--accent); }
 .runtime, .live { display: flex; align-items: center; gap: 8px; }
@@ -105,7 +105,7 @@ footer { display: flex; justify-content: space-between; color: var(--muted); fon
   main { padding: 0 14px; }
   .topbar { padding: 0 14px; }
   .topbar nav { gap: 13px; font-size: 11px; }
-  .brand small, .runtime { display: none; }
+  .runtime { display: none; }
   .intro { margin-top: 31px; }
   .jump { display: none; }
   .conditions { flex-wrap: wrap; }
@@ -166,4 +166,7 @@ body.presenting { overflow: hidden; }
 @media (max-width: 650px) {
   .policy-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .topbar nav a:last-child { display: none; }
+}
+@media (max-width: 480px) {
+  #replay > .card-header, .section-heading { flex-wrap: wrap; }
 }

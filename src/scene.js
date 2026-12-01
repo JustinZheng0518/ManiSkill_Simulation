@@ -115,7 +115,7 @@ export async function createViewer(container, links) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.34;
   renderer.domElement.tabIndex = 0;
-  renderer.domElement.setAttribute("aria-label", "3D 轨迹视图。拖动旋转，滚动缩放，方向键平移。");
+  renderer.domElement.setAttribute("aria-label", "3D trajectory viewer. Drag to rotate, scroll to zoom, and use the arrow keys to pan.");
   container.append(renderer.domElement);
 
   const controls = new OrbitControls(camera, renderer.domElement);
